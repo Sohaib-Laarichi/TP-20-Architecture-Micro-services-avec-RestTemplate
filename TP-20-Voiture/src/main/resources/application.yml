@@ -1,0 +1,26 @@
+﻿server:
+  port: 8083  # Port pour le service voiture
+
+spring:
+  application:
+    name: SERVICE-CAR  # Nom du service tel qu'il appara�tra dans Eureka
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/carservicedb?createDatabaseIfNotExist=true
+    username: "root"
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # Cr�e ou met � jour automatiquement le sch�ma
+    show-sql: true  # Affiche les requ�tes SQL g�n�r�es
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+# Configuration Eureka
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
